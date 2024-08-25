@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 48 20% 96%;
+    --foreground: 0 0% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+    --primary: 0 0% 8%;
+    --primary-foreground: 48 20% 96%;
+    --secondary: 45 14% 90%;
+    --secondary-foreground: 0 0% 12%;
+    --muted: 45 12% 92%;
+    --muted-foreground: 0 0% 38%;
+    --accent: 72 100% 42%;
+    --accent-foreground: 0 0% 8%;
+    --destructive: 8 78% 48%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 152 45% 36%;
+    --warning: 32 90% 48%;
+    --border: 40 10% 82%;
+    --input: 40 10% 82%;
+    --ring: 72 100% 42%;
+    --radius: 0.25rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: Figtree, system-ui, sans-serif;
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(ellipse 90% 55% at 0% -5%, hsl(72 100% 42% / 0.14), transparent 55%),
+      radial-gradient(ellipse 70% 45% at 100% 5%, hsl(8 78% 48% / 0.08), transparent 50%),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        hsl(0 0% 8% / 0.015) 2px,
+        hsl(0 0% 8% / 0.015) 3px
+      );
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Bebas Neue', Figtree, sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-foreground;
+  }
+}
+
+@layer utilities {
+  .ink-stamp {
+    @apply border-2 border-foreground bg-card;
+  }
+
+  .halftone {
+    background-image: radial-gradient(hsl(0 0% 8% / 0.12) 1px, transparent 1px);
+    background-size: 6px 6px;
+  }
+
+  .slash-rule {
+    background: linear-gradient(
+      105deg,
+      transparent 0%,
+      transparent 46%,
+      hsl(var(--foreground)) 46%,
+      hsl(var(--foreground)) 54%,
+      transparent 54%
+    );
+  }
+
+  .animate-rise {
+    animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-rise-delay {
+    animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+
+  .animate-rise-delay-2 {
+    animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+
+  .animate-slide-mark {
+    animation: slide-mark 12s linear infinite;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-mark {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-rise-delay,
+  .animate-rise-delay-2,
+  .animate-slide-mark,
+  .animate-fade-in {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
