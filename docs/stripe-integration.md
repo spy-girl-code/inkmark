@@ -10,3 +10,9 @@ Inkmark uses Stripe PaymentIntents for checkout.
 4. The backend webhook handler captures the order and decrements variant stock atomically.
 
 Set `STRIPE_SECRET_KEY` (backend) and `VITE_STRIPE_PUBLISHABLE_KEY` (frontend) in `.env`. Without keys, checkout falls back to a demo completion path.
+
+## Atomic Stock Hold
+
+When a PaymentIntent is created, the ordered quantity is deducted from `ProductVariant.stock` inside a Prisma transaction. If stock is insufficient the transaction is rolled back and a 409 is returned to the frontend.
+
+The hold is released automatically if the PaymentIntent expires (Stripe TTL) and the `payment_intent.cancelled` webhook is received.
