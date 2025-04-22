@@ -117,3 +117,9 @@ A scheduled sweep (`OrderMaintenanceScheduler`, every 5 min) cancels orders stil
 - `charge.refunded` — records the refund and transitions order status
 
 For local development: `stripe listen --forward-to localhost:4000/api/checkout/webhook`
+
+## Idempotent Refunds
+
+Stripe can deliver the same webhook more than once. The refund handler checks whether a `Refund` record already exists for the `charge.id` before writing. Duplicate events are acknowledged with a 200 and skipped silently — no double-credit.
+
+All money values are stored and compared as integer cents (minor units) to avoid floating-point drift.
