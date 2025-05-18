@@ -164,3 +164,12 @@ Deletes are never hard — rows stick around so cart lines, order snapshots, and
 
 - Semantic vector search, embeddings, recommendations → [`ai.md`](./ai.md).
 - How variant stock is reserved and sold → [`checkout.md`](./checkout.md).
+
+## Search
+
+The catalog endpoint supports two search modes:
+
+- **Keyword** — Postgres `ILIKE` across product name, description, and tags. Always available.
+- **Semantic** — cosine similarity over pgvector embeddings. Enabled when `AI_EMBEDDING_PROVIDER` is set and the catalog has been indexed via `POST /api/admin/catalog/reindex`.
+
+The frontend falls back to keyword search automatically if the semantic index is not available.
