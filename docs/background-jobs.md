@@ -163,3 +163,12 @@ Liveness = “process is up”; readiness = “dependencies are reachable.”
 - Checkout, stock reservation, stale-order expiry → [`checkout.md`](./checkout.md).
 - Order lifecycle, refunds, refund reconciliation → [`orders.md`](./orders.md).
 - Product search vectors and embeddings from the catalog-index queue → [`catalog.md`](./catalog.md).
+
+## BullMQ
+
+Set `QUEUE_ENABLED=true` and point `REDIS_URL` at a running Redis instance to enable the BullMQ job queue. Two queues are used:
+
+- `email` — transactional emails (verification, password reset, order confirmation)
+- `catalog-index` — triggers a semantic re-index of the product catalog after bulk changes
+
+With `QUEUE_ENABLED=false` (the default) both processors run inline and synchronously — useful for development without Redis.
