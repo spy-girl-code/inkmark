@@ -172,3 +172,13 @@ Events from this module: `STATUS_CHANGED`, `REFUND_ISSUED`, `REFUND_FAILED`, `RE
 
 - Order creation, stock holds, payment capture → [`checkout.md`](./checkout.md).
 - Roles/guards on `@Roles(Role.ADMIN)` routes → [`auth.md`](./auth.md).
+
+## Order Fulfillment
+
+Admins can transition orders through the following states:
+
+`pending → processing → shipped → delivered`
+
+Refunds and returns move orders to `refunded` or `return_requested`. The admin panel shows the full order timeline and allows manual status overrides with a note.
+
+A scheduled job runs nightly to auto-close orders that have been in `delivered` status for more than 30 days.
