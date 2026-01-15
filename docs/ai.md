@@ -211,3 +211,9 @@ All read in [`configuration.ts`](../backend/src/config/configuration.ts) under t
 
 - Embedding generation, reindex pipeline, `searchVector`, `vector(384)` → [catalog.md](./catalog.md).
 - Order lookup for `order_status` → [orders.md](./orders.md).
+
+## Streaming Chat
+
+The `POST /api/ai/chat` endpoint streams the assistant response as Server-Sent Events. The frontend consumes the stream with the browser `EventSource` API and appends tokens to the message bubble as they arrive.
+
+If no AI provider is configured, the endpoint falls back to a keyword search over the product catalog and returns a static formatted response.
