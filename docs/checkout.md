@@ -107,3 +107,19 @@ A scheduled sweep (`OrderMaintenanceScheduler`, every 5 min) cancels orders stil
 
 - Fulfillment, refunds, returns after payment → [`orders.md`](./orders.md).
 - Building the cart and guest→user merge → [`cart.md`](./cart.md).
+
+## Webhook Endpoint
+
+`POST /api/checkout/webhook` receives Stripe events. The signature is verified with `STRIPE_WEBHOOK_SECRET` before any processing. Supported events:
+
+- `payment_intent.succeeded` — captures the order, marks payment, decrements stock
+- `payment_intent.payment_failed` — releases the stock hold and marks the order failed
+- `charge.refunded` — records the refund and transitions order status
+
+For local development: `stripe listen --forward-to localhost:4000/api/checkout/webhook`
+
+## Idempotent Refunds
+
+Stripe can deliver the same webhook more than once. The refund handler checks whether a `Refund` record already exists for the `charge.id` before writing. Duplicate events are acknowledged with a 200 and skipped silently — no double-credit.
+
+All money values are stored and compared as integer cents (minor units) to avoid floating-point drift.
