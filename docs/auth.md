@@ -143,8 +143,3 @@ Default is **deny** — if a route isn’t `@Public()`, you need a role that mat
 - Production refuses to boot with the default `JWT_ACCESS_SECRET`.
 - Global rate limiting on all routes.
 
-## JWT Tokens
-
-Access tokens expire in 15 minutes. Refresh tokens are opaque random strings stored in the `RefreshToken` table with a 30-day TTL. On refresh, the old token is rotated out and a new one is issued — reuse of a consumed token is treated as a compromise and all tokens for that user are revoked.
-
-Email verification is required before a new account can place an order.

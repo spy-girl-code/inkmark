@@ -225,3 +225,12 @@ The schema leaves room for AI without a rewrite:
 - `analytics_events` → behavioral signal for personalization.
 - `order_events` + `audit_logs` → history agents and auditors can ground on.
 - `metadata` / `attributes` Json columns → schema-free extension points across entities.
+
+## Key Relations
+
+- `Product` has many `ProductVariant` (size/colour combinations, each with its own stock count)
+- `Order` has many `OrderItem` linked to specific `ProductVariant` records
+- `CartItem` links a session token to a `ProductVariant` with a quantity
+- `User` has roles `GUEST | CUSTOMER | ADMIN` stored as a Postgres enum
+
+See the full Prisma schema in `backend/prisma/schema.prisma`.

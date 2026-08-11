@@ -167,3 +167,9 @@ Lookups filter `status = ACTIVE`, so converted/abandoned carts disappear and the
 
 - Reservation, payment capture, and `ACTIVE → CONVERTED` → [`checkout.md`](./checkout.md).
 - Session model and when merge fires on login/OAuth → [`auth.md`](./auth.md).
+
+## Session Token
+
+Guest carts are tied to a random opaque token stored in `localStorage` on the frontend and sent in an `X-Cart-Token` header. The backend attaches the cart to the authenticated user on first login.
+
+Once attached, the `cartToken` field on the `User` record is the source of truth. Requests without a token receive an anonymous cart that persists for 30 days.
