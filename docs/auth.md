@@ -143,6 +143,3 @@ Default is **deny** — if a route isn’t `@Public()`, you need a role that mat
 - Production refuses to boot with the default `JWT_ACCESS_SECRET`.
 - Global rate limiting on all routes.
 
-## Google OAuth
-
-Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `backend/.env`. The callback URL is `http://localhost:4000/api/auth/google/callback`. On success, the backend upserts the user by email, issues access + refresh tokens, and redirects to the frontend with them in query params.
